@@ -3,6 +3,7 @@
 Animierte Regelvideos zum Brettspiel Arche Nova: Grundspiel, Wasserwelten und Map Pack 1. Nur für die eigene Familie und Spielrunde.
 
 - `index.html` öffnet die Seite mit Player, Stichwortsuche und Kapitelliste
+- `glossar.js` enthält das Nachschlageglossar als Text, in eigenen Worten und mit Heftseiten
 - `daten.js` enthält Themen, Zeitmarken und Untertitel
 - `kapitel-01.mp4` bis `kapitel-19.mp4` sind die Videos
 
