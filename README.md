@@ -4,6 +4,7 @@ Animierte Regelvideos zum Brettspiel Arche Nova: Grundspiel, Wasserwelten und Ma
 
 - `index.html` öffnet die Seite mit Player, Stichwortsuche und Kapitelliste
 - `glossar.js` enthält das Nachschlageglossar als Text, in eigenen Worten und mit Heftseiten
+- `kamera.js` und `ocr/` lesen den Namen einer fotografierten Karte direkt auf dem Gerät (Tesseract.js, Apache-Lizenz); das Foto wird nicht hochgeladen
 - `daten.js` enthält Themen, Zeitmarken und Untertitel
 - `kapitel-01.mp4` bis `kapitel-19.mp4` sind die Videos
 
