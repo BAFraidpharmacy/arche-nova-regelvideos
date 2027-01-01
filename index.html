@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="artifact-thumbnail" href="poster.jpg"><title>Arche Nova Regelvideos</title><meta name="claude:search" content="Private Lernseite mit 19 animierten Regelvideos zum Brettspiel Arche Nova auf Deutsch, samt Wasserwelten und Map Pack 1. Oben läuft das Video, darunter springt man per Stichwortsuche oder Themenliste direkt zur passenden Stelle. Auch: Spielanleitung, Regelerklärung, Nachschlagewerk.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#e6f3dc,#0c2a26);--card:light-dark(#fffdf4,#143a35);--ink:light-dark(#12302b,#ecf6e8);--mute:light-dark(#48655e,#a9c6bb);--teal:light-dark(#0e5a54,#8fd6c2);--on:light-dark(#fff,#0c2a26);--gold:#f2c230;--line:light-dark(#c5ddb7,#28524b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.1;margin:0 0 14px}h2{font-size:22px;margin:0 0 10px}h3{font-size:16px;margin:22px 0 8px;color:var(--mute);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}ul{list-style:none;margin:0;padding:0}
+.top{background:#0e5a54;color:#fff;padding:18px 16px 18px}.in{max-width:1120px;margin:auto}video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#06302c}
+.now{margin:12px 0 10px;font-weight:600;min-height:24px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar button{min-height:46px;padding:0 13px;border-radius:12px;font-weight:600;border:2px solid #7fb5a9}.bar button:disabled{opacity:.45;cursor:default}.bar .go{background:var(--gold);color:#12302b;border-color:var(--gold)}.bar label{display:flex;gap:8px;align-items:center;min-height:46px}.bar input{width:22px;height:22px;accent-color:var(--gold)}
+main{max-width:1120px;margin:auto;padding:22px 16px 56px;display:grid;gap:30px}.sl{font-weight:600}#q{width:100%;height:52px;margin:6px 0 12px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 16px Poppins,sans-serif}
+.pts{display:grid;gap:8px}.pts button{width:100%;min-height:54px;display:grid;grid-template-columns:52px 1fr;gap:2px 10px;align-items:center;text-align:left;padding:8px 14px;border:2px solid transparent;border-radius:12px;background:var(--card)}.pts .on{border-color:var(--gold)}.pts b{color:var(--teal);font-variant-numeric:tabular-nums}.pts small{grid-column:2;color:var(--mute);font-size:14px}.pts span{font-weight:500}
+details{border-bottom:1px solid var(--line)}summary{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:54px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary i{font-style:normal;font-weight:700;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--line)}summary span{flex:1;font-weight:600}summary small{font-size:14px;color:var(--mute);white-space:nowrap}details.cur summary i{background:var(--teal);color:var(--on)}details .pts{padding:4px 0 16px}
+@media(min-width:760px){.pts{grid-template-columns:1fr 1fr}}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}</style></head><body>
+<div class="top"><div class="in"><h1>Arche Nova Regelvideos</h1><video id="v" controls playsinline poster="poster.jpg"></video><p class="now" id="now"></p>
+<div class="bar"><button class="go" id="all">Alles am Stück</button><button id="prev">Zurück</button><button id="next">Weiter</button><label><input type="checkbox" id="auto" checked>Nächstes Kapitel automatisch</label></div></div></div>
+<main><section><h2>Regel nachschlagen</h2><label class="sl" for="q">Stichwort</label><input id="q" type="search" placeholder="z. B. Kiosk, Zuschnappen, Gleichstand" autocomplete="off"><ul class="pts" id="res"></ul><p id="msg" role="status" hidden></p></section>
+<section id="list"><h2>Alle Kapitel</h2></section></main>
+<script src="daten.js"></script>
+<script>{
+const $=i=>document.getElementById(i),v=$('v'),D=window.DATEN,f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const file=n=>'kapitel-'+String(n+1).padStart(2,'0')+'.mp4',norm=s=>s.toLowerCase().replace(/[-\s„“"]/g,''),esc=s=>s.replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;');
+const G=[['Grundspiel',0,12],['Zum Nachschlagen',12,15],['Erweiterung Wasserwelten',15,18],['Map Pack 1',18,19]];
+const btn=(k,t,a,b)=>`<li><button data-k="${k}" data-t="${t}"><b>${f(t)}</b><span>${esc(a)}</span><small>${esc(b)}</small></button></li>`;
+for(const[n,a,b]of G){$('list').insertAdjacentHTML('beforeend',`<h3>${n}</h3>`+D.slice(a,b).map((d,j)=>`<details data-c="${a+j}"><summary><i>${a+j+1}</i><span>${esc(d.name)}</span><small>${f(d.dur)} Min.</small></summary><ul class="pts">${d.points.map(p=>btn(a+j,p[0],p[1],p[2])).join('')}</ul></details>`).join(''))}
+let cur=-1,tr=null,last=-1,job=0,range;const cache=new Map();
+// Springen geht nur, wenn der Server Teilabrufe kann; sonst wird das Kapitel vorab ganz geladen
+const canRange=()=>range??=fetch(file(0),{headers:{Range:'bytes=0-1'}}).then(r=>{const o=r.status===206;r.body?.cancel();return o}).catch(()=>false);
+function blob(n,say){if(!cache.has(n)){const p=(async()=>{const r=await fetch(file(n));if(!r.ok)throw 0;const rd=r.body.getReader(),c=[];let m=0;for(;;){const x=await rd.read();if(x.done)break;c.push(x.value);m+=x.value.length;p.mb=m/1e6;p.say?.()}return URL.createObjectURL(new Blob(c,{type:'video/mp4'}))})();p.catch(()=>cache.delete(n));cache.set(n,p)}const p=cache.get(n);p.say=say?()=>say(p.mb):null;return p}
+async function open(n,t,play){const me=++job;if(n!==cur){v.pause();cur=n;last=-1;$('now').textContent='Kapitel '+(n+1)+' lädt …';let src;try{src=await canRange()?file(n):await blob(n,m=>{if(me===job)$('now').textContent='Kapitel '+(n+1)+' lädt: '+m.toFixed(1)+' MB'})}catch(e){src=file(n)}
+ if(me!==job)return;v.src=src;v.load();for(const[k,p]of cache)if(k<n-1||k>n+1){p.then(u=>URL.revokeObjectURL(u));cache.delete(k)}
+ if(!tr){tr=v.addTextTrack('subtitles','Deutsch','de');tr.mode='hidden'}for(const c of[...tr.cues||[]])tr.removeCue(c);for(const c of D[n].caps)tr.addCue(new VTTCue(c[0],c[1],c[2]));mark()}
+ if(v.readyState<1)await new Promise(r=>{v.addEventListener('loadedmetadata',r,{once:true});v.addEventListener('error',r,{once:true})});if(me!==job)return;
+ if(v.error){$('now').textContent='Kapitel '+(n+1)+' konnte nicht geladen werden. Bitte noch einmal antippen.';cur=-1;return}
+ if(t||v.currentTime)v.currentTime=t?t+.05:0;say();if(play)v.play().catch(()=>{$('now').textContent='Bereit: auf Abspielen tippen'})}
+function mark(){document.querySelectorAll('details').forEach(d=>d.classList.toggle('cur',+d.dataset.c===cur));$('prev').disabled=cur<1;$('next').disabled=cur>=D.length-1}
+function say(){const P=D[cur]?.points;if(!P)return;let k=0;P.forEach((p,i)=>{if(v.currentTime>=p[0]-.05)k=i});if(k!==last){last=k;$('now').textContent='Kapitel '+(cur+1)+': '+P[k][1]+' · '+P[k][2];document.querySelectorAll('details button').forEach(b=>b.classList.toggle('on',+b.dataset.k===cur&&+b.dataset.t===P[k][0]))}try{localStorage.setItem('an',cur+','+v.currentTime.toFixed(0))}catch(e){}}
+v.addEventListener('timeupdate',()=>{if(job&&v.currentTime>0){say();if($('auto').checked&&cur<D.length-1&&v.currentTime>v.duration*.6&&!cache.has(cur+1))canRange().then(r=>r||blob(cur+1))}});
+v.addEventListener('ended',()=>{if($('auto').checked&&cur<D.length-1)open(cur+1,0,true)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){v.scrollIntoView({block:'center',behavior:'smooth'});open(+b.dataset.k,+b.dataset.t,true)}});
+$('all').onclick=()=>{$('auto').checked=true;open(0,0,true)};$('prev').onclick=()=>open(cur-1,0,true);$('next').onclick=()=>open(cur+1,0,true);
+function find(){const w=$('q').value.trim().split(/\s+/).map(norm).filter(x=>x.length>1),R=[];if(w.length)D.forEach((d,k)=>d.points.forEach((p,i)=>{const end=d.points[i+1]?.[0]??d.dur,T=norm(p[1]+' '+p[3]),H=p[4].map(h=>[h[0],norm(h[1]),h[1]]),C=d.caps.filter(c=>c[0]>=p[0]&&c[0]<end).map(c=>[c[0],norm(c[2]),c[2]]);
+ const all=T+H.map(h=>h[1]).join('|')+C.map(c=>c[1]).join('|');if(!w.every(x=>all.includes(x)))return;const inT=w.every(x=>T.includes(x)),h=H.find(h=>w.every(x=>h[1].includes(x))),c=C.find(c=>w.every(x=>c[1].includes(x)))||C.find(c=>w.some(x=>c[1].includes(x)));
+ const t=inT?p[0]:h?h[0]:c?Math.max(p[0],c[0]-.3):p[0];const txt=norm(p[1]),s=(w.every(x=>txt.includes(x))?0:inT?1:h?2:3);R.push([s,k,i,t,p[1],inT?'':h?h[2]:c?c[2]:'',p[2]])}));
+ R.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);$('res').innerHTML=R.slice(0,12).map(r=>btn(r[1],r[3],r[4],(r[5]?r[5]+' · ':'')+'Kapitel '+(r[1]+1)+' · '+r[6])).join('');
+ $('msg').hidden=!w.length||(R.length>0&&R.length<=12);$('msg').textContent=R.length?'Die 12 besten von '+R.length+' Treffern. Ein zweites Wort grenzt die Suche ein.':'Kein Treffer. Versuch ein anderes Wort oder öffne unten ein Kapitel.'}
+$('q').addEventListener('input',find);
+let s=[0,0];try{const x=(localStorage.getItem('an')||'0,0').split(',').map(Number);if(D[x[0]]&&x[1]>=0)s=x}catch(e){}open(s[0],s[1]>5?s[1]:0,false);
+}</script></body></html>
